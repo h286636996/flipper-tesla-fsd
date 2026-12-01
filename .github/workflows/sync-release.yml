@@ -65,4 +65,8 @@ jobs:
               rm -f "$NAME"
             done
           done
+          
+          # 和上游保持一致：稳定版 v2.16.0 标记为 Latest
+          gh release edit v2.16.0 --latest -R "$TARGET" || echo "⚠️ 设置Latest失败"
+          
           echo "🎉 同步任务结束"
