@@ -22,7 +22,7 @@ jobs:
           TARGET: ${{ github.repository }}
         run: |
           set -e
-          gh release list -R "$UPSTREAM" --json tagName,name,isDraft,isPrerelease | jq -c '.[]' | while read -r r; do
+          gh release list -R "$UPSTREAM" --json tagName,name,isDraft,isPrerelease | jq 'reverse | .[]' -c | while read -r r; do
             TAG=$(echo "$r" | jq -r '.tagName')
             TITLE=$(echo "$r" | jq -r '.name')
             DRAFT=$(echo "$r" | jq -r '.isDraft')
